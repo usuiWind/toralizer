@@ -3,6 +3,7 @@ toralize
 */
 #include "toralizer.h"
 
+// Create a SOCKS4 request struct
 Req* request(const char* dest_ip, const int dest_port) {
 	Req* req;
 	req = (Req*)malloc(REQ_SIZE);
@@ -40,13 +41,14 @@ int main(int argc, char* argv[])	{
 	host = argv[1];
 	port = atoi(argv[2]);
 
+	// Initialize Winsock for use
 	WSADATA wsa;
 	if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) {
 		fprintf(stderr, "WSAStartup failed\n");
 		return ERR_WSA;
 	}
 
-
+	// Create socket 
 	s = socket(AF_INET, SOCK_STREAM, 0);
 	if (s == INVALID_SOCKET) {
 		perror("socket()");
@@ -57,6 +59,7 @@ int main(int argc, char* argv[])	{
 	sock.sin_port = htons(PROXY_PORT);
 	sock.sin_addr.s_addr = inet_addr(PROXY);
 
+	// Connect to proxy server
 	if (connect(s, (struct sockaddr*)&sock, sizeof(sock))) {
 		perror("connect()");
 		closesocket(s);
@@ -67,6 +70,7 @@ int main(int argc, char* argv[])	{
 	req = request(host, port);
 	send(s, req, REQ_SIZE, 0);
 
+	// Receive response from proxy server
 	memset(buf, 0, RES_SIZE);
 	if (recv(s, buf, RES_SIZE,0) < 1) {
 		perror("recv()");
@@ -76,6 +80,7 @@ int main(int argc, char* argv[])	{
 		return ERR_RECV;
 	}
 
+	// Parse response T/F check if request was granted
 	res = (Res*)buf;
 	success = (res->CD == 90) ? 1 : 0;
 	if (!success) {
@@ -87,6 +92,8 @@ int main(int argc, char* argv[])	{
 
 	printf("SOCKS4 request granted, connected to %s:%d through proxy %s:%d\n", host, port, PROXY, PROXY_PORT);
 	
+
+	// Send HTTP GET request to server to define connection
 	memset(tmp, 0, 512);
 	snprintf(tmp, sizeof(tmp) - 1, "GET / HTTP/1.1\r\nHost: %s\r\nConnection: close\r\n\r\n", host);
 	send(s, tmp, strlen(tmp), 0);
