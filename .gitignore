@@ -1,0 +1,89 @@
+﻿# ─────────────────────────────
+# OS-level junk
+# ─────────────────────────────
+*.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ─────────────────────────────
+# Visual Studio / MSVC
+# ─────────────────────────────
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+
+# Compiled binaries and libraries
+*.obj
+*.pdb
+*.idb
+*.ipch
+*.res
+*.pch
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+*.manifest
+
+# Logs and crash dumps
+*.log
+*.tlog
+*.lastbuildstate
+*.dat
+*.tmp
+*.cache
+*.db
+*.dmp
+
+# IntelliSense / VS Analyzer
+*.opendb
+*.VC.db
+*.ipch
+*.clangd/
+
+# ─────────────────────────────
+# CMake build directories
+# ─────────────────────────────
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+build/
+out/
+x64/
+x86/
+Debug/
+Release/
+RelWithDebInfo/
+bin/
+obj/
+generated/
+
+# ─────────────────────────────
+# Windows-specific runtime files
+# ─────────────────────────────
+*.exe.stackdump
+*.exe.bak
+*.bak
+*.old
+
+# ─────────────────────────────
+# Project-specific notes or scratch
+# ─────────────────────────────
+*.log.txt
+*.notes
+*.bak.c
+*.bak.h
+
+# ─────────────────────────────
+# Keep the essentials
+# ─────────────────────────────
+!CMakeLists.txt
+!src/**
+!include/**
